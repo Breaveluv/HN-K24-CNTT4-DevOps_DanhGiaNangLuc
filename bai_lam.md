@@ -1,8 +1,8 @@
 # Bài làm DevOps – ShopLite
 
-Họ tên:
-Mã sinh viên:
-Lớp:
+Họ tên:Nguyễn Việt Nam
+Mã sinh viên:PTIT-HN-101
+Lớp:K24-CNTT4
 Repository:
 
 ## Pha 1 (không dùng AI) – tự đánh dấu phần đã push trước mốc 1
