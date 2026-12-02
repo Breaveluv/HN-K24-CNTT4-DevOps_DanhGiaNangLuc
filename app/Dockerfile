@@ -5,8 +5,7 @@ WORKDIR /app
 
 COPY . .
 
-RUN chmod +x gradlew
-RUN ./gradlew bootJar --no-daemon
+RUN gradle bootJar --no-daemon
 
 # Lấy JAR Spring Boot, bỏ qua JAR plain nếu có
 RUN find build/libs -maxdepth 1 -type f -name "*.jar" \
@@ -22,12 +21,13 @@ WORKDIR /app
 RUN addgroup -S -g 1001 appgroup \
     && adduser -S -D -u 1001 -G appgroup appuser
 
-COPY --from=builder /tmp/shoplite.jar /app/shoplite.jar
+COPY --chown=1001:1001 --from=builder /tmp/shoplite.jar /app/shoplite.jar
+
+ARG APP_VERSION=dev
+ENV APP_VERSION=${APP_VERSION}
 
 USER 1001
 
 EXPOSE 8080
-
-ENV SPRING_PROFILES_ACTIVE=local
 
 ENTRYPOINT ["java", "-jar", "/app/shoplite.jar"]
